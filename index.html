@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Special - For You</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ff6b6b;
+            --dark-pink: #d63031;
+            --bg-color: #fff5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-pink);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+
+        nav a:hover { color: var(--dark-pink); transform: scale(1.1); }
+
+        .page {
+            display: none;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Cake Shake Animation */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-1deg); }
+            50% { transform: translateX(5px) rotate(1deg); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake-effect { animation: shake 0.4s ease-in-out; }
+
+        /* --- STYLISH CAKE SECTION --- */
+        .cake-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 0;
+            min-height: 450px;
+        }
+
+        .cake-body { position: relative; width: 250px; transition: transform 0.3s; }
+
+        .layer {
+            margin: 0 auto;
+            border-radius: 15px 15px 5px 5px;
+            position: relative;
+            box-shadow: inset 0 -10px 0 rgba(0,0,0,0.1);
+        }
+
+        .layer-1 { width: 250px; height: 80px; background: #63391d; z-index: 1; }
+        .layer-2 { width: 200px; height: 70px; background: #ff9ff3; z-index: 2; margin-top: -10px; }
+        .layer-3 { width: 150px; height: 60px; background: #feca57; z-index: 3; margin-top: -10px; }
+
+        .layer::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 20px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px; top: 0; left: 0;
+        }
+
+        .candle-container { position: relative; bottom: -10px; z-index: 10; }
+        .candle {
+            width: 12px; height: 45px;
+            background: linear-gradient(to bottom, #ee5253, #f368e0);
+            margin: 0 auto; border-radius: 3px;
+        }
+
+        .flame {
+            width: 18px; height: 25px;
+            background: radial-gradient(circle, #ff9f43, #ee5253);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto; position: relative; top: -10px;
+            filter: drop-shadow(0 0 10px orange);
+            animation: flicker 0.2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1) rotate(-2deg); }
+            to { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Buttons & Text */
+        .btn {
+            background: var(--primary-pink); color: white; border: none;
+            padding: 15px 35px; border-radius: 25px; cursor: pointer;
+            font-weight: bold; font-size: 1rem; margin-top: 20px;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        .btn:hover { background: var(--dark-pink); transform: scale(1.05); }
+
+        .wish-text {
+            color: var(--dark-pink); font-size: 1.8rem; font-weight: bold;
+            margin-top: 30px; opacity: 0; transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        /* Letter Styling */
+        .letter-card {
+            background: #fff; padding: 40px; width: 85%; max-width: 500px;
+            margin: 0 auto; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            font-family: 'Georgia', serif; line-height: 1.8; text-align: left;
+            border-left: 8px solid var(--primary-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('cake-page')">The Cake</a>
+        <a onclick="showPage('letter-page')">My Letter</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <h1 style="font-family: 'Pacifico', cursive; font-size: 2.5rem; color: var(--primary-pink);">Happy Birthday, My Guriya ! ❤️`</h1>
+        <div style="position: relative; height: 350px; margin: 20px auto; background: white; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+                <p style="font-size: 1.5rem; color: #d63031; font-weight: bold;">You are my Everything! ❤️</p>
+                <button class="btn" onclick="startHearts()">Send Love!</button>
+            </div>
+            <div id="heart-box" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+
+    <div id="cake-page" class="page">
+        <h2 style="color: var(--primary-pink);">Make a Wish and Blow the Candles! 🕯️</h2>
+        <div class="cake-container">
+            <div id="cake-section" class="cake-body">
+                <div class="candle-container">
+                    <div id="flame" class="flame"></div>
+                    <div class="candle"></div>
+                </div>
+                <div class="layer layer-3"></div>
+                <div class="layer layer-2"></div>
+                <div class="layer layer-1"></div>
+            </div>
+            <button class="btn" onclick="blowCandle()">Blow the Candle 🌬️</button>
+            <div id="wish-msg" class="wish-text">🎉 Happy Birthday Rameen   ! 🎉</div>
+        </div>
+    </div>
+
+    <div id="letter-page" class="page">
+        <h2 style="color: var(--dark-pink);">From My Heart For You Begumm 💌</h2>
+        <div class="letter-card">
+            <p>Dearest Madam Jee
+            <p style="font-family: cursive; margin-top: 20px;"> <span style="font-size: 20px; padding-bottom: 20px; font-weight: 500; font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; color: var(--dark-pink);">Rameen</span>,<br>
+
+I have been thinking for a long time about how to tell you what is in my heart, but whenever I am in front of you, my words seem to fail me. That is why I am writing this letter today—to say everything that my heart feels for you.
+
+Rameen, you are that beautiful part of my life who has filled my entire world with light. Just one smile from you is enough to wash away the exhaustion of my entire day. I never imagined that one person could become so special to me that every prayer of mine would begin and end with their name.
+
+Every moment spent with you is nothing less than a gift. Your way of talking, your gentle tone, and the way you care for me—it all brings me closer to you every single day. I promise that I will always stand by your side, holding your hand through every joy and every challenge life brings.
+
+Every wish I have now starts with you and ends with you. I just want to say that you mean the world to me, and I never want to lose you.
+
+Forever yours,
+<strong style="color: var(--dark-pink);">[Begumm Jee]</strong></p>
+            <p>I promise to always be there for you, in every step of your journey. Happy Birthday!</p>
+            <p>With Love,<br><strong style="color: var(--dark-pink);">[Meri Guriya]</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Advanced Popper & Blow Logic
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const msg = document.getElementById('wish-msg');
+            const cake = document.getElementById('cake-section');
+            
+            flame.style.opacity = "0";
+            
+            setTimeout(() => {
+                flame.style.display = 'none';
+                cake.classList.add('shake-effect'); // Cake vibration
+
+                // 1. Center Explosion
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                // 2. Side Poppers
+                var end = Date.now() + (2 * 1000);
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#ff6b6b', '#ffffff']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#ff6b6b', '#ffffff']
+                    });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+
+                msg.style.opacity = "1";
+                msg.style.transform = "translateY(0)";
+                alert("MAke A wish! ✨");
+            }, 500);
+        }
+
+        function startHearts() {
+            const box = document.getElementById('heart-box');
+            for (let i = 0; i < 15; i++) {
+                const h = document.createElement('div');
+                h.innerHTML = "❤️";
+                h.style.position = "absolute";
+                h.style.left = Math.random() * 100 + "%";
+                h.style.top = "100%";
+                h.style.fontSize = (Math.random() * 20 + 10) + "px";
+                h.style.transition = "all 3s linear";
+                box.appendChild(h);
+                setTimeout(() => { 
+                    h.style.top = "-10%"; 
+                    h.style.opacity = "0";
+                    h.style.transform = `translateX(${(Math.random() - 0.5) * 50}px)`;
+                }, 50);
+                setTimeout(() => h.remove(), 3000);
+            }
+        }
+
+        window.onload = startHearts;
+    </script>
+</body>
+</html>
